@@ -117,6 +117,23 @@ A single page served from the board:
 
 Settings are saved as JSON in LittleFS and survive power cycles.
 
+**Manual override:** switching on/off in the web interface overrides the schedule
+only until the next scheduled on/off time. After that the schedule takes over again.
+
+**Rotation details:** a random effect from the selected set is chosen, never the
+one that is currently running. If only one effect is selected, it keeps running.
+If none are selected, the first effect is used.
+
+### Defaults (first boot / no settings file)
+
+| Setting | Default |
+|---------|---------|
+| Power | on, schedule enabled |
+| Schedule window | 16:30–23:30 daily |
+| Brightness | 75 % of the firmware current limit |
+| Effect runtime | 5 minutes |
+| Effect set | all effects selected |
+
 ### Effects
 
 Most effects use warm-white light on the mooses, which brings out the colour of
@@ -148,6 +165,23 @@ src/
   Schedule.*         NTP time and on/off window
   WebUI.*            async web server, REST API, embedded HTML page
 ```
+
+## Status & next steps
+
+**Status (2026-12-03):** planning done. The project is a bare PlatformIO scaffold
+(empty `setup()`/`loop()`, builds). No firmware has been written yet.
+Repository: https://github.com/holtermp/esp-christmas-moose (public, so never commit `secrets.h`).
+
+**Next steps:**
+
+1. Implement the firmware following the code structure above. Add the libraries
+   to `lib_deps`, and create `include/secrets.h.example` (`WIFI_SSID`, `WIFI_PASSWORD`,
+   optional `OTA_PASSWORD`).
+2. **First flash over USB** (`pio run -t upload --upload-port /dev/ttyUSB0`),
+   because OTA only works once the firmware is running. After that, set
+   `upload_protocol = espota` / `upload_port = christmas-moose.local` in
+   `platformio.ini`, using the same comment style as esp-motor-tester.
+3. Verify on hardware (see below), then fine-tune effects and the current limit.
 
 ## Open points / to verify on hardware
 
